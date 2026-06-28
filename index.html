@@ -601,7 +601,8 @@ function updateAvailable() {
   const n = getSelectedQuestions().length;
   document.getElementById('available-note').textContent = `${n} available`;
   const limitEl = document.getElementById('q-limit');
-  if (parseInt(limitEl.value) > n) limitEl.value = n || 1;
+  limitEl.value = n;
+  limitEl.max = n;
   document.getElementById('begin-btn').disabled = n === 0;
 }
 
